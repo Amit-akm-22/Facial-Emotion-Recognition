@@ -11,8 +11,9 @@ __pycache__/
 Data/
 data/
 
-# Trained model binaries & local array caches
+# Trained model binaries & local array caches (allow baseline checkpoint)
 models/*.keras
+!models/emotion_model.keras
 models/*.h5
 results/cache/
 

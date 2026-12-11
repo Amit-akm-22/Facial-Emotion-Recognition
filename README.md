@@ -220,7 +220,7 @@ Facial-Emotion-Recognition/
 │   ├── predict.py                # OpenCV Haar Cascade face detection & batch CNN inference
 │   └── gradcam.py                # Grad-CAM spatial attention heatmaps
 ├── models/
-│   └── emotion_model.keras       # Trained baseline CNN checkpoint (excluded from Git)
+│   └── emotion_model.keras       # Trained baseline CNN checkpoint (7.2 MB)
 ├── results/
 │   ├── graphs/                   # Dataset, training, and per-class metric charts
 │   ├── confusion_matrix.png
