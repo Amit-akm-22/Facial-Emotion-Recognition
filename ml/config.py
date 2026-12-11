@@ -21,9 +21,11 @@ GRAPHS_DIR: Path = RESULTS_DIR / "graphs"
 CACHE_DIR: Path = RESULTS_DIR / "cache"
 DEFAULT_CACHE_PATH: Path = CACHE_DIR / "fer2013_uint8.npz"
 
-# Keep Matplotlib cache local to the workspace so sandboxed/restricted runs stay clean.
+# Keep Matplotlib and Keras caches local to the workspace so restricted environments stay clean.
 (CACHE_DIR / "matplotlib").mkdir(parents=True, exist_ok=True)
+(CACHE_DIR / "keras").mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(CACHE_DIR / "matplotlib"))
+os.environ.setdefault("KERAS_HOME", str(CACHE_DIR / "keras"))
 
 DATASET_SUMMARY_PATH: Path = RESULTS_DIR / "dataset_summary.json"
 TRAINING_HISTORY_PATH: Path = RESULTS_DIR / "training_history.json"

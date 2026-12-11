@@ -6,11 +6,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-import cv2
-from fastapi import HTTPException, status
-import numpy as np
-from tensorflow import keras
-
 from backend.config import (
     ALLOWED_IMAGE_CONTENT_TYPES,
     CLASSIFICATION_REPORT_PATH,
@@ -23,6 +18,12 @@ from backend.config import (
     TRAINING_HISTORY_PATH,
 )
 from ml.config import EMOTION_LABELS, IMAGE_CHANNELS, IMAGE_HEIGHT, IMAGE_WIDTH, NUM_CLASSES
+
+import cv2
+from fastapi import HTTPException, status
+import numpy as np
+from tensorflow import keras
+
 from ml.gradcam import (
     GRADCAM_EXPLANATION,
     find_last_conv_layer_name,

@@ -6,12 +6,12 @@ import base64
 from pathlib import Path
 from typing import Any
 
+from ml.config import EMOTION_LABELS
+
 import cv2
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
-
-from ml.config import EMOTION_LABELS
 
 GRADCAM_EXPLANATION = (
     "Grad-CAM highlights image regions whose spatial feature activations contributed most "

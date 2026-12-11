@@ -8,16 +8,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-import cv2
-import numpy as np
-from tensorflow import keras
-
 from ml.config import (
     DEFAULT_MODEL_PATH,
     EMOTION_LABELS,
     IMAGE_HEIGHT,
     IMAGE_WIDTH,
 )
+
+import cv2
+import numpy as np
+from tensorflow import keras
 
 EXPRESSION_DISCLAIMER = (
     "Model predictions estimate visible facial expression pattern probabilities only "

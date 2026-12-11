@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+from ml.config import INPUT_SHAPE, NUM_CLASSES
+
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
-
-from ml.config import INPUT_SHAPE, NUM_CLASSES
 
 
 def _conv_block(
