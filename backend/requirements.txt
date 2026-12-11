@@ -1,0 +1,10 @@
+# Backend API & Inference Runtime Dependencies
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+tensorflow>=2.16.1,<2.20.0
+numpy>=1.26.0,<2.2.0
+opencv-python>=4.9.0,<5.0.0
+pillow>=10.2.0

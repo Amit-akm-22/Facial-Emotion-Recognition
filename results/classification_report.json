@@ -1,0 +1,172 @@
+{
+  "evaluation_split": "test",
+  "test_samples": 7178,
+  "model_path": "models/emotion_model.keras",
+  "emotions": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "test_metrics": {
+    "loss": 1.112026,
+    "accuracy": 0.579409,
+    "keras_accuracy": 0.579409,
+    "precision_macro": 0.544993,
+    "recall_macro": 0.529647,
+    "f1_macro": 0.523049,
+    "precision_weighted": 0.583521,
+    "recall_weighted": 0.579409,
+    "f1_weighted": 0.569196
+  },
+  "validation_metrics_reference": {
+    "val_loss": 1.119322,
+    "val_accuracy": 0.582772
+  },
+  "per_class_metrics": {
+    "angry": {
+      "precision": 0.5022,
+      "recall": 0.477,
+      "f1_score": 0.4893,
+      "support": 958
+    },
+    "disgust": {
+      "precision": 0.4667,
+      "recall": 0.3153,
+      "f1_score": 0.3763,
+      "support": 111
+    },
+    "fear": {
+      "precision": 0.4465,
+      "recall": 0.2119,
+      "f1_score": 0.2874,
+      "support": 1024
+    },
+    "happy": {
+      "precision": 0.8485,
+      "recall": 0.8145,
+      "f1_score": 0.8312,
+      "support": 1774
+    },
+    "neutral": {
+      "precision": 0.5784,
+      "recall": 0.4874,
+      "f1_score": 0.529,
+      "support": 1233
+    },
+    "sad": {
+      "precision": 0.4126,
+      "recall": 0.5758,
+      "f1_score": 0.4807,
+      "support": 1247
+    },
+    "surprise": {
+      "precision": 0.56,
+      "recall": 0.8255,
+      "f1_score": 0.6673,
+      "support": 831
+    }
+  },
+  "confusion_matrix": [
+    [
+      457,
+      12,
+      65,
+      37,
+      78,
+      228,
+      81
+    ],
+    [
+      36,
+      35,
+      10,
+      9,
+      1,
+      16,
+      4
+    ],
+    [
+      133,
+      7,
+      217,
+      33,
+      84,
+      333,
+      217
+    ],
+    [
+      65,
+      4,
+      26,
+      1445,
+      77,
+      79,
+      78
+    ],
+    [
+      72,
+      6,
+      49,
+      80,
+      601,
+      343,
+      82
+    ],
+    [
+      121,
+      11,
+      72,
+      75,
+      173,
+      718,
+      77
+    ],
+    [
+      26,
+      0,
+      47,
+      24,
+      25,
+      23,
+      686
+    ]
+  ],
+  "difficult_classes_analysis": [
+    {
+      "emotion": "fear",
+      "f1_score": 0.2874,
+      "precision": 0.4465,
+      "recall": 0.2119,
+      "support": 1024,
+      "most_often_confused_with": "sad",
+      "confused_count": 333
+    },
+    {
+      "emotion": "disgust",
+      "f1_score": 0.3763,
+      "precision": 0.4667,
+      "recall": 0.3153,
+      "support": 111,
+      "most_often_confused_with": "angry",
+      "confused_count": 36
+    },
+    {
+      "emotion": "sad",
+      "f1_score": 0.4807,
+      "precision": 0.4126,
+      "recall": 0.5758,
+      "support": 1247,
+      "most_often_confused_with": "neutral",
+      "confused_count": 173
+    }
+  ],
+  "classification_report_text": "              precision    recall  f1-score   support\n\n       angry     0.5022    0.4770    0.4893       958\n     disgust     0.4667    0.3153    0.3763       111\n        fear     0.4465    0.2119    0.2874      1024\n       happy     0.8485    0.8145    0.8312      1774\n     neutral     0.5784    0.4874    0.5290      1233\n         sad     0.4126    0.5758    0.4807      1247\n    surprise     0.5600    0.8255    0.6673       831\n\n    accuracy                         0.5794      7178\n   macro avg     0.5450    0.5296    0.5230      7178\nweighted avg     0.5835    0.5794    0.5692      7178\n",
+  "graphs": {
+    "confusion_matrix": "results/confusion_matrix.png",
+    "per_class_metrics": "results/graphs/per_class_metrics.png"
+  }
+}

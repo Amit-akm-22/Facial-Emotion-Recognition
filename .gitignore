@@ -1,0 +1,34 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Dataset (never commit full FER-2013 dataset)
+Data/
+data/
+
+# Trained model binaries & local array caches
+models/*.keras
+models/*.h5
+results/cache/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment variables & logs
+.env
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

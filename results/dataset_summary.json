@@ -1,0 +1,95 @@
+{
+  "emotions": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "image_shape": [
+    48,
+    48,
+    1
+  ],
+  "validation_split": 0.15,
+  "random_seed": 42,
+  "normalized_range": [
+    0.0,
+    1.0
+  ],
+  "split_sizes": {
+    "train": 24402,
+    "validation": 4307,
+    "test": 7178
+  },
+  "counts_per_split": {
+    "train": {
+      "angry": 3396,
+      "disgust": 371,
+      "fear": 3482,
+      "happy": 6133,
+      "neutral": 4220,
+      "sad": 4105,
+      "surprise": 2695
+    },
+    "validation": {
+      "angry": 599,
+      "disgust": 65,
+      "fear": 615,
+      "happy": 1082,
+      "neutral": 745,
+      "sad": 725,
+      "surprise": 476
+    },
+    "test": {
+      "angry": 958,
+      "disgust": 111,
+      "fear": 1024,
+      "happy": 1774,
+      "neutral": 1233,
+      "sad": 1247,
+      "surprise": 831
+    }
+  },
+  "class_weights": {
+    "0": 1.0265,
+    "1": 9.3962,
+    "2": 1.0011,
+    "3": 0.5684,
+    "4": 0.8261,
+    "5": 0.8492,
+    "6": 1.2935
+  },
+  "load_stats": {
+    "source": "disk",
+    "cache_path": "C:\\Users\\ABC\\Desktop\\Facial-Emotion-Recognition\\results\\cache\\fer2013_uint8.npz",
+    "disk_counts": {
+      "train": {
+        "angry": 3995,
+        "disgust": 436,
+        "fear": 4097,
+        "happy": 7215,
+        "neutral": 4965,
+        "sad": 4830,
+        "surprise": 3171
+      },
+      "test": {
+        "angry": 958,
+        "disgust": 111,
+        "fear": 1024,
+        "happy": 1774,
+        "neutral": 1233,
+        "sad": 1247,
+        "surprise": 831
+      }
+    },
+    "train_skipped": 0,
+    "test_skipped": 0
+  },
+  "generated_graphs": {
+    "dataset_distribution": "results/graphs/dataset_distribution.png",
+    "sample_images": "results/graphs/sample_images.png"
+  }
+}

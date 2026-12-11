@@ -1,0 +1,22 @@
+# Deep Learning & Numerical Computing
+tensorflow>=2.16.1,<2.20.0
+numpy>=1.26.0,<2.2.0
+
+# Computer Vision & Visualization
+opencv-python>=4.9.0,<5.0.0
+matplotlib>=3.8.0
+pillow>=10.2.0
+
+# Evaluation & Metrics
+scikit-learn>=1.4.0
+
+# Backend API
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+
+# Testing
+httpx>=0.27.0
+pytest>=8.0.0
