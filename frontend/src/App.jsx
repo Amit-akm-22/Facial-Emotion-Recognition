@@ -10,7 +10,8 @@ import WebcamPage from "./pages/WebcamPage";
 export default function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("fer_theme") === "dark";
+    const savedTheme = localStorage.getItem("fer_theme");
+    return savedTheme ? savedTheme === "dark" : true;
   });
 
   const [health, setHealth] = useState(null);
