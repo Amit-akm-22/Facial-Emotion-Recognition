@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 230" width="1120" height="230" role="img" aria-label="3D CNN Architecture Pipeline">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <style>
+      .flowLine { stroke-dasharray: 7 7; animation: moveDash 1.8s linear infinite; }
+      .bob1 { animation: bob 3.4s ease-in-out infinite; }
+      .bob2 { animation: bob 3.4s ease-in-out 0.4s infinite; }
+      .bob3 { animation: bob 3.4s ease-in-out 0.8s infinite; }
+      .bob4 { animation: bob 3.4s ease-in-out 1.2s infinite; }
+      .bob5 { animation: bob 3.4s ease-in-out 1.6s infinite; }
+      @keyframes moveDash { to { stroke-dashoffset: -28; } }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+    </style>
+  </defs>
+
+  <rect width="1120" height="230" rx="18" fill="#090d1f" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Animated flow connectors -->
+  <line x1="175" y1="115" x2="235" y2="115" stroke="url(#beam)" stroke-width="3" class="flowLine"/>
+  <line x1="395" y1="115" x2="455" y2="115" stroke="url(#beam)" stroke-width="3" class="flowLine"/>
+  <line x1="615" y1="115" x2="675" y2="115" stroke="url(#beam)" stroke-width="3" class="flowLine"/>
+  <line x1="835" y1="115" x2="895" y2="115" stroke="url(#beam)" stroke-width="3" class="flowLine"/>
+
+  <!-- Stage 1 -->
+  <g transform="translate(25, 36)" class="bob1">
+    <rect x="6" y="8" width="150" height="150" rx="16" fill="#020617" opacity="0.7"/>
+    <rect x="0" y="0" width="150" height="150" rx="16" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.8"/>
+    <polygon points="75,20 100,34 75,48 50,34" fill="#38bdf8"/>
+    <polygon points="50,34 75,48 75,74 50,60" fill="#0284c7"/>
+    <polygon points="100,34 75,48 75,74 100,60" fill="#0369a1"/>
+    <text x="75" y="102" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Face Input</text>
+    <text x="75" y="124" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">48 x 48 x 1 Gray</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(245, 36)" class="bob2">
+    <rect x="6" y="8" width="150" height="150" rx="16" fill="#020617" opacity="0.7"/>
+    <rect x="0" y="0" width="150" height="150" rx="16" fill="url(#cardBg)" stroke="#6366f1" stroke-width="1.8"/>
+    <rect x="46" y="24" width="28" height="44" rx="5" fill="#818cf8" opacity="0.9"/>
+    <rect x="61" y="30" width="28" height="44" rx="5" fill="#6366f1" opacity="0.9"/>
+    <rect x="76" y="36" width="28" height="44" rx="5" fill="#4f46e5"/>
+    <text x="75" y="104" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Conv Blocks 1–3</text>
+    <text x="75" y="124" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">32 / 64 / 128 + BN</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(465, 36)" class="bob3">
+    <rect x="6" y="8" width="150" height="150" rx="16" fill="#020617" opacity="0.7"/>
+    <rect x="0" y="0" width="150" height="150" rx="16" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.8"/>
+    <rect x="45" y="24" width="60" height="52" rx="8" fill="#581c87" stroke="#c084fc" stroke-width="1.5"/>
+    <circle cx="63" cy="44" r="7" fill="#f43f5e"/>
+    <circle cx="87" cy="56" r="9" fill="#f59e0b"/>
+    <text x="75" y="104" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">last_conv_relu</text>
+    <text x="75" y="124" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">6x6x256 Grad-CAM</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(685, 36)" class="bob4">
+    <rect x="6" y="8" width="150" height="150" rx="16" fill="#020617" opacity="0.7"/>
+    <rect x="0" y="0" width="150" height="150" rx="16" fill="url(#cardBg)" stroke="#f59e0b" stroke-width="1.8"/>
+    <circle cx="52" cy="40" r="8" fill="#fbbf24"/>
+    <circle cx="98" cy="40" r="8" fill="#fbbf24"/>
+    <circle cx="75" cy="66" r="10" fill="#f59e0b"/>
+    <line x1="52" y1="40" x2="75" y2="66" stroke="#fde68a" stroke-width="2"/>
+    <line x1="98" y1="40" x2="75" y2="66" stroke="#fde68a" stroke-width="2"/>
+    <text x="75" y="104" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">GAP + Dense</text>
+    <text x="75" y="124" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">128 Units + Dropout</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(905, 36)" class="bob5">
+    <rect x="6" y="8" width="190" height="150" rx="16" fill="#020617" opacity="0.7"/>
+    <rect x="0" y="0" width="190" height="150" rx="16" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.8"/>
+    <rect x="24" y="24" width="120" height="10" rx="5" fill="#10b981"/>
+    <rect x="24" y="42" width="76" height="10" rx="5" fill="#38bdf8"/>
+    <rect x="24" y="60" width="48" height="10" rx="5" fill="#818cf8"/>
+    <text x="95" y="104" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Softmax Output</text>
+    <text x="95" y="124" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">7 Classes (617,895 Params)</text>
+  </g>
+</svg>
