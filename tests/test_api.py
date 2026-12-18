@@ -28,6 +28,16 @@ def test_health_emotions_model_info_and_analytics() -> None:
         assert health["face_detector_loaded"] is True
         assert health["model_loaded"] is DEFAULT_MODEL_PATH.is_file()
 
+        head_res = client.head("/api/health")
+        assert head_res.status_code == (200 if DEFAULT_MODEL_PATH.is_file() else 503)
+
+        ping_get = client.get("/api/ping")
+        assert ping_get.status_code == 200
+        assert ping_get.json() == {"status": "ok"}
+
+        ping_head = client.head("/api/ping")
+        assert ping_head.status_code == 200
+
         emo_res = client.get("/api/emotions")
         assert emo_res.status_code == 200
         emo_data = emo_res.json()

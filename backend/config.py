@@ -21,6 +21,12 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 APP_HOST: str = os.getenv("APP_HOST", "127.0.0.1")
 APP_PORT: int = int(os.getenv("APP_PORT", "8001"))
+KEEP_ALIVE_URL: str = (
+    os.getenv("KEEP_ALIVE_URL") or os.getenv("RENDER_EXTERNAL_URL") or ""
+).strip().rstrip("/")
+KEEP_ALIVE_INTERVAL_SECONDS: int = max(
+    60, int(os.getenv("KEEP_ALIVE_INTERVAL_SECONDS", "600"))
+)
 MODEL_PATH: Path = Path(os.getenv("MODEL_PATH", str(DEFAULT_MODEL_PATH)))
 MAX_UPLOAD_MB: int = int(os.getenv("MAX_UPLOAD_MB", "10"))
 MAX_UPLOAD_BYTES: int = MAX_UPLOAD_MB * 1024 * 1024
@@ -43,6 +49,8 @@ ALLOWED_IMAGE_CONTENT_TYPES: set[str] = {
 __all__ = [
     "APP_HOST",
     "APP_PORT",
+    "KEEP_ALIVE_URL",
+    "KEEP_ALIVE_INTERVAL_SECONDS",
     "PROJECT_ROOT",
     "MODEL_PATH",
     "RESULTS_DIR",

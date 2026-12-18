@@ -1,4 +1,4 @@
-import { Activity, BarChart3, Camera, Info, LayoutDashboard, Moon, Sun, Upload } from "lucide-react";
+import { Activity, BarChart3, Camera, Info, LayoutDashboard, Loader2, Moon, Sun, Upload } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -14,6 +14,7 @@ export default function Navbar({
   darkMode,
   onToggleDarkMode,
   health,
+  isWakingUp = false,
 }) {
   const isFerApi = typeof health?.model_loaded === "boolean";
   const isHealthy = isFerApi && health?.status === "ok" && health?.model_loaded === true;
@@ -63,15 +64,27 @@ export default function Navbar({
               className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
                 isHealthy
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800"
+                  : isWakingUp
+                  ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800"
                   : isReachable
                   ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800"
                   : "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800"
               }`}
-              title={health?.message || "Backend unreachable"}
+              title={health?.message || (isWakingUp ? "Waking backend server..." : "Backend unreachable")}
             >
-              <Activity className="w-3.5 h-3.5" />
+              {isWakingUp ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Activity className="w-3.5 h-3.5" />
+              )}
               <span>
-                {isHealthy ? "Model Ready" : isReachable ? "Model Not Loaded" : "API Offline"}
+                {isHealthy
+                  ? "Model Ready"
+                  : isWakingUp
+                  ? "Waking Backend..."
+                  : isReachable
+                  ? "Model Not Loaded"
+                  : "API Offline"}
               </span>
             </div>
 

@@ -2,15 +2,52 @@
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
+import logging
+import urllib.request
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import APP_HOST, APP_PORT, CORS_ORIGINS, RESULTS_DIR
+from backend.config import (
+    APP_HOST,
+    APP_PORT,
+    CORS_ORIGINS,
+    KEEP_ALIVE_INTERVAL_SECONDS,
+    KEEP_ALIVE_URL,
+    RESULTS_DIR,
+)
 from backend.routes import analytics, health, predict
 from backend.services.emotion_service import emotion_service
+
+logger = logging.getLogger(__name__)
+
+
+def _ping_external_health(health_url: str) -> int:
+    """Execute a synchronous HTTP GET to the public health URL."""
+    req = urllib.request.Request(
+        health_url,
+        headers={"User-Agent": "FER-KeepAlive/1.0"},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return int(resp.status)
+
+
+async def _keep_alive_loop(base_url: str, interval_seconds: int) -> None:
+    """Periodically call /api/health on the external URL while the server is running."""
+    health_url = f"{base_url}/api/health"
+    while True:
+        await asyncio.sleep(interval_seconds)
+        try:
+            status_code = await asyncio.to_thread(_ping_external_health, health_url)
+            logger.info("Keep-alive ping to %s returned HTTP %s", health_url, status_code)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.warning("Keep-alive ping to %s failed: %s", health_url, exc)
 
 
 @asynccontextmanager
@@ -18,8 +55,21 @@ async def lifespan(_app: FastAPI):
     """Load model and face detector once at startup and clean up on shutdown."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     emotion_service.startup()
-    yield
-    emotion_service.shutdown()
+
+    keep_alive_task: asyncio.Task[None] | None = None
+    if KEEP_ALIVE_URL:
+        keep_alive_task = asyncio.create_task(
+            _keep_alive_loop(KEEP_ALIVE_URL, KEEP_ALIVE_INTERVAL_SECONDS)
+        )
+
+    try:
+        yield
+    finally:
+        if keep_alive_task is not None:
+            keep_alive_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await keep_alive_task
+        emotion_service.shutdown()
 
 
 app = FastAPI(

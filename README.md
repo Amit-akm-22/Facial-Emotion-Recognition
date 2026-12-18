@@ -316,12 +316,19 @@ Interactive Swagger docs are served at `http://127.0.0.1:8001/docs` while runnin
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Verifies service availability, model load state, and Haar Cascade detector state. |
+| `GET` / `HEAD` | `/api/health` | Verifies service availability, model load state, and Haar Cascade detector state. |
+| `GET` / `HEAD` | `/api/ping` | Ultra-lightweight keep-alive probe for uptime monitors and Render wake-ups. |
 | `GET` | `/api/emotions` | Returns all 7 canonical expression categories and output disclaimer. |
 | `GET` | `/api/model-info` | Returns model name, `(48, 48, 1)` input shape, `617,895` parameters, and saved accuracy metrics. |
 | `GET` | `/api/analytics` | Returns real JSON payloads from `results/` and static graph URLs under `/api/artifacts/...`. |
 | `POST` | `/api/predict` | Detects 0, 1, or multiple faces and returns bounding boxes, top label, 7 probabilities, and optional Grad-CAM. |
 | `POST` | `/api/gradcam` | Generates side-by-side original face crop and Grad-CAM spatial attention heatmap overlays. |
+
+### Keeping Render Free Tier Awake & Auto-Wake
+
+- **Frontend Auto-Wake & Session Heartbeat**: On load, the React app automatically retries `/api/health` every `4s` during cold starts and pings `/api/health` every `4 minutes` while open.
+- **External Scheduled Ping**: [`.github/workflows/keep-awake.yml`](.github/workflows/keep-awake.yml) pings `RENDER_HEALTH_URL` every `10 minutes`. In GitHub **Repo Settings → Secrets and variables → Actions → Variables**, add `RENDER_HEALTH_URL` = `https://<your-render-service>.onrender.com/api/health` (or add that URL to a free monitor like UptimeRobot).
+- **Backend Self-Ping**: When `RENDER_EXTERNAL_URL` (set automatically by Render) or `KEEP_ALIVE_URL` is present, [backend/main.py](backend/main.py) also schedules a background `/api/health` ping every `KEEP_ALIVE_INTERVAL_SECONDS` (`600s` default).
 
 <br />
 
